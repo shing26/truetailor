@@ -30,14 +30,17 @@ python gate.py --resume resume.md --diffs diffs.json \
   `proposed`, `provenance`, `reason`, `confidence`. Unknown types are treated as
   `modify`; an `add` must put its supporting sentence in `original`.
 - `--allowlist` - optional. Parsed as the gap report (`supported_keywords`,
-  `misaligned_emphasis`, `strength_matches`, `business_scenarios`,
-  `jd_context`) when it is JSON with those keys, otherwise taken as raw text.
-  It is the only route by which a word that is not in the resume may appear in
-  `proposed`, so it must contain JD-side vocabulary and never resume-side copies.
+  `misaligned_emphasis`, `strength_matches`, `business_scenarios`) when it is
+  JSON with those keys, otherwise taken as raw text. It is the only route by
+  which a word that is not in the resume may appear in `proposed`, so it must
+  contain JD-side vocabulary and never resume-side copies.
   `missing_keywords` is **excluded on purpose**: it names JD requirements the
   resume does not evidence, and treating those as allowed vocabulary is how a
-  JD gap silently became a claimed skill (issue #164). Only `supported_keywords`
-  — JD terms the resume already proves — may widen the corpus.
+  JD gap silently became a claimed skill (issue #164).
+  `jd_context` is **also excluded**: it is a one-line summary *about the
+  employer*, not evidence about the candidate, so it stays prompt context and
+  never licenses content (issue #165). Only `supported_keywords` — JD terms the
+  resume already proves — may widen the corpus.
 
 ## Output
 

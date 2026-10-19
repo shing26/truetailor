@@ -32,7 +32,7 @@ cd truetailor
 python selftest.py          # any python3, stdlib only
 ```
 
-It replays 19 golden scenarios (Chinese and English resumes) through the same
+It replays 21 golden scenarios (Chinese and English resumes) through the same
 `gate.py` your agent would call, and prints how each was ruled:
 
 ```
@@ -45,11 +45,12 @@ english fixtures
   ok   e6-allowlist-term                usable/verified
   ok   e7-misquoted-salvage             usable/verified (quote salvaged)
   ok   e8-missing-keyword-not-a-rewrite-source blocked/fabricated - term Terraform has no source in the resume
-  GATE: 8 diffs / 3 blocked (missing=0, fabricated=3, noop=0) / resume-sha256=ad81c9508195
+  ok   e9-jd-context-is-not-a-license   blocked/fabricated - term Nomad has no source in the resume
+  GATE: 9 diffs / 4 blocked (missing=0, fabricated=4, noop=0) / resume-sha256=ad81c9508195
   ok   e6-allowlist-term                blocked without the allowlist, as designed
 ```
 
-Four of those nineteen encode bugs the parent app really shipped and had to fix:
+Four of those twenty-one encode bugs the parent app really shipped and had to fix:
 an unsourced metric, a no-op "suggestion", and two `add` diffs that skipped the
 content check entirely. The rest are planted to prove each class of lie gets
 caught. The fixture files are the spec: `fixtures/expected*.json` says what the

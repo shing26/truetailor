@@ -50,7 +50,7 @@ directory:
 Resolve it to an absolute path once and reuse it. Never copy the gate
 into the user's project, and never rewrite it (see Environment).
 If the user doubts the gate works, run `python selftest.py` from that same
-directory: 19 golden scenarios, no model, no network.
+directory: 21 golden scenarios, no model, no network.
 
 ## Step 1 — Gap analysis
 
@@ -63,7 +63,7 @@ Compare resume against JD. Write `gap.json`:
   "misaligned_emphasis": ["facts present but framed for the wrong audience"],
   "strength_matches": ["direct hits to keep"],
   "business_scenarios": ["contexts the JD names, e.g. 高并发"],
-  "jd_context": "one-line summary of what this employer is buying"
+  "jd_context": "one-line summary of what this employer is buying — prompt context only, NEVER allowlist material"
 }
 ```
 
@@ -73,7 +73,9 @@ requirement with no evidence in the resume goes in `missing_keywords` (a
 genuine gap) — record it in your reply as "cannot honestly tailor", never
 as a rewrite target. `missing_keywords` is deliberately kept out of the
 allowlist corpus: letting it through is how "the JD asked for Kafka"
-silently became "I ran Kafka" (issue #164).
+silently became "I ran Kafka" (issue #164). `jd_context` is kept out for
+the same reason: it describes the employer, not the candidate, so it stays
+prompt context and never licenses a term (issue #165).
 
 Keep the read cheap: walk the resume once, quote nothing longer than one
 line, and keep `gap.json` under roughly 15 entries. On slower or smaller
@@ -223,6 +225,6 @@ Not enforced, by design:
   sin as fabricating the diff. If a user asks you to, decline and explain
   that the gate's value is precisely that they cannot tune it away.
 - To prove the gate to a skeptical user, run the repo's `selftest.py`:
-  it replays the nineteen golden scenarios (fabrication, salvage, noop,
+  it replays the twenty-one golden scenarios (fabrication, salvage, noop,
   add, allowlist) through the same code path and prints the `GATE:` line a
   real run would print.

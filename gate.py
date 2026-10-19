@@ -274,7 +274,9 @@ def allowlist_corpus(payload: str) -> str:
     is not a new claim. `missing_keywords` is deliberately absent — it names
     genuine gaps (JD requirements the resume does NOT evidence), and letting
     those through is exactly how "the JD said it" turned into "I did it"
-    (issue #164)."""
+    (issue #164). `jd_context` is absent for the same reason: it is a
+    one-line summary *about* the employer, not evidence about the candidate,
+    so it stays prompt context and never licenses content (issue #165)."""
     try:
         data = json.loads(payload or "{}")
     except (ValueError, TypeError):
@@ -287,7 +289,6 @@ def allowlist_corpus(payload: str) -> str:
         "misaligned_emphasis",
         "strength_matches",
         "business_scenarios",
-        "jd_context",
     ):
         value = data.get(key)
         if isinstance(value, str):
