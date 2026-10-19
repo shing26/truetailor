@@ -76,6 +76,8 @@ allowlist corpus: letting it through is how "the JD asked for Kafka"
 silently became "I ran Kafka" (issue #164). `jd_context` is kept out for
 the same reason: it describes the employer, not the candidate, so it stays
 prompt context and never licenses a term (issue #165).
+If the JSON gap report contains no allowlist keys, the corpus is empty; the
+raw JSON object itself is not treated as free text.
 
 Keep the read cheap: walk the resume once, quote nothing longer than one
 line, and keep `gap.json` under roughly 15 entries. On slower or smaller

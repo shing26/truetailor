@@ -98,6 +98,29 @@ def run_set(label: str, names: tuple[str, str, str, str]) -> list[str]:
     return failures
 
 
+def check_allowlist_contract() -> list[str]:
+    """Keep context-only JSON from becoming an implicit allowlist."""
+    failures: list[str] = []
+    context_only = json.dumps(
+        {"jd_context": "The platform runs on Consul."},
+        ensure_ascii=False,
+    )
+    corpus = gate_module.allowlist_corpus(context_only)
+    if corpus:
+        failures.append(
+            "jd_context-only JSON widened the allowlist: " + repr(corpus)
+        )
+    else:
+        print("  ok   jd_context-only JSON produces an empty allowlist")
+
+    plain_text = "supported_keywords: Kafka"
+    if gate_module.allowlist_corpus(plain_text) != plain_text:
+        failures.append("plain-text allowlists must pass through unchanged")
+    else:
+        print("  ok   plain-text allowlist passes through unchanged")
+    return failures
+
+
 def main() -> int:
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -107,6 +130,7 @@ def main() -> int:
     failures: list[str] = []
     for label, names in SETS.items():
         failures += run_set(label, names)
+    failures += check_allowlist_contract()
     if failures:
         print("\nFAILED")
         for line in failures:

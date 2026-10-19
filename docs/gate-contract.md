@@ -40,7 +40,9 @@ python gate.py --resume resume.md --diffs diffs.json \
   `jd_context` is **also excluded**: it is a one-line summary *about the
   employer*, not evidence about the candidate, so it stays prompt context and
   never licenses content (issue #165). Only `supported_keywords` — JD terms the
-  resume already proves — may widen the corpus.
+  resume already proves — may widen the corpus. A JSON gap report containing
+  none of the allowed keys yields an empty corpus; it does not fall back to the
+  raw JSON text.
 
 ## Output
 

@@ -295,7 +295,11 @@ def allowlist_corpus(payload: str) -> str:
             parts.append(value)
         elif isinstance(value, list):
             parts.extend(str(item) for item in value)
-    return "\n".join(parts) if parts else (payload or "")
+    # A parsed gap-report object with none of the allowed keys must produce
+    # an empty corpus. Falling back to the original JSON here would put
+    # `jd_context` (and any other context-only field) back into the
+    # allowlist, defeating #165.
+    return "\n".join(parts)
 
 
 def _is_noop(diff_type: str, original: str, proposed: str) -> bool:
